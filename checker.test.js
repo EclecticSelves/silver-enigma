@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {checkText}=require('./checker');
+assert.deepEqual(checkText('A short sentence.'),[]);
+assert.equal(checkText('Click here.').length,1);
+assert.equal(checkText('![](photo.png)').length,1);
+assert.equal(checkText('# Main\n### Subsection').length,1);
+assert.equal(checkText('# Main\n## Subsection').length,0);
+assert.equal(checkText('word '.repeat(31)+'.').length,1);
+assert.equal(checkText('word '.repeat(121)).length,2);
+console.log('Seven checker assertions passed.');
